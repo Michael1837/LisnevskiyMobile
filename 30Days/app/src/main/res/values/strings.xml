@@ -1,0 +1,63 @@
+<resources>
+    <string name="app_name">30 Days of Programming</string>
+    <string name="title1">Day 1: Elvis operator</string>
+    <string name="title2"><![CDATA[Day 2: Safe call & let]]></string>
+    <string name="title3">Day 3: When as expression</string>
+    <string name="title4">Day 4: Destructuring declarations</string>
+    <string name="title5">Day 5: Scope functions (let, run, with, apply, also)</string>
+    <string name="title6"><![CDATA[Day 6: Default & named arguments]]></string>
+    <string name="title7"><![CDATA[Day 7: Lazy & lateinit]]></string>
+    <string name="title8"><![CDATA[Day 8: Lambdas & method references]]></string>
+    <string name="title9">Day 9: Map, filter, reduce</string>
+    <string name="title10">Day 10: Higher-order functions</string>
+    <string name="title11">Day 11: Sequences vs iterables</string>
+    <string name="title12">Day 12: Closures</string>
+    <string name="title13"><![CDATA[Day 13: Infinite sequences & generators]]></string>
+    <string name="title14"><![CDATA[Day 14: Partial application & currying]]></string>
+    <string name="title15">Day 15: Singleton with object</string>
+    <string name="title16"><![CDATA[Day 16: Sealed classes & enums]]></string>
+    <string name="title17">Day 17: Typealias</string>
+    <string name="title18">Day 18: Inline functions</string>
+    <string name="title19">Day 19: Writing a simple DSL</string>
+    <string name="title20">Day 20: Delegation (by)</string>
+    <string name="title21">Day 21: Generics (in, out, variance)</string>
+    <string name="title22">Day 22: Coroutines basics (launch, async)</string>
+    <string name="title23"><![CDATA[Day 23: Channels & Flow]]></string>
+    <string name="title24"><![CDATA[Day 24: Annotations & reflection]]></string>
+    <string name="title25">Day 25: Infix notation</string>
+    <string name="title26">Day 26: Operator overloading</string>
+    <string name="title27">Day 27: Extension functions</string>
+    <string name="title28">Day 28: Sealed interfaces</string>
+    <string name="title29">Day 29: Value classes</string>
+    <string name="title30">Day 30: Result pattern for error handling</string>
+    <string  name="content1">The Elvis operator ?: returns the left value if not null, else the right. Example: "val length = text?.length ?: 0". No more verbose if (text != null) text.length else 0. </string>
+    <string  name="content2">Use ?. to call methods only on non‑null objects. Chain ?.let for blocks: "text?.let { println(it.length) }". This avoids null checks and keeps code flat.</string>
+    <string  name="content3">when can return a value. Example: "val result = when (x) { 0 -> "zero"; 1 -> "one"; else -> "many" }". It replaces long if-else if chains beautifully. </string>
+    <string  name="content4">Unpack data classes into variables: "val (name, age) = person" instead of val name = person.name; val age = person.age. Works with Pair, Triple, and arrays.</string>
+    <string  name="content5">Each returns either the object or the lambda result. "person.apply { name = "John" }" configures the object. "list.let { it.size }" computes a value. Choose wisely.</string>
+    <string  name="content6">Set default values to avoid overloads: "fun greet(name: String, prefix: String = "Mr.") = "$prefix $name"". Call with named args: "greet(prefix = "Ms.", name = "Doe")".</string>
+    <string  name="content7">lazy initialises once on first access: "val heavy = lazy { compute() }". lateinit postpones initialisation for non‑null vars: "lateinit var user: User". Use for expensive or late‑bound properties.</string>
+    <string  name="content8">Lambda: "{ x: Int, y: Int -> x + y }". Method reference: "list.map(::toUpperCase)". Both make code declarative and reusable.</string>
+    <string  name="content9">map transforms each element: "list.map { it * 2 }". filter keeps matches: "list.filter { it > 0 }". reduce accumulates: "list.reduce { sum, next -> sum + next }". No raw loops.</string>
+    <string name="content10">A function that takes another function as parameter: "fun repeat(times: Int, action: (Int) -> Unit) { for (i in 0 until times) action(i) }". Enables powerful abstractions.</string>
+    <string name="content11">Sequences are lazy: "sequence { yield(1); yield(2) }.map { it * 2 }.toList()" processes one element at a time. Iterables are eager: each step processes the whole collection. Use sequences for large data.</string>
+    <string name="content12">A lambda can capture variables from its scope: "var count = 0; val increment = { count++ }". The closure remembers count even after the original scope ends.</string>
+    <string name="content13">Create infinite streams with generateSequence: "val numbers = generateSequence(1) { it + 1 }". Limit with take: "numbers.take(10).toList()". Great for IDs or Fibonacci.</string>
+    <string name="content14">Fix some arguments manually: "fun add(a: Int, b: Int) = a + b; val add5 = { b: Int -> add(5, b) }". Currying transforms "(A,B) -> C" into "A -> (B -> C)". Simulate with lambdas.</string>
+    <string name="content15">Declare a singleton with object: "object Logger { fun log(msg: String) = println(msg) }". Access directly: "Logger.log("Hello")". No getInstance() boilerplate.</string>
+    <string name="content16">Sealed class: "sealed class Result { data class Success(val data: String); data class Error(val msg: String) }". Enum: fixed constants. Use when without else branch.</string>
+    <string name="content18">Mark a function as inline to copy its bytecode at call sites: "inline fun measure(block: () -> Unit) { val start = System.nanoTime(); block(); println(System.nanoTime() - start) }". Avoids lambda object overhead.</string>
+    <string name="content19">Combine lambdas with receiver and infix: "html { body { p { +"text" } } }". Example: "fun table(init: Table.() -> Unit) = Table().apply(init)". Create type‑safe builders.</string>
+    <string name="content22">launch starts a coroutine with no result: "CoroutineScope(Dispatchers.IO).launch { fetchData() }". async returns a Deferred: "val deferred = async { compute() }; val result = deferred.await()".</string>
+    <string name="content24">Define an annotation: "@Target(AnnotationTarget.FUNCTION) annotation class Debug". Read it via reflection: "function.annotations.find { it is Debug }". Used in libraries like Retrofit.</string>
+    <string name="content25">Call a function without dots or parentheses: "infix fun Int.shl(x: Int): Int = this shl x". Usage: "1 shl 2" instead of "1.shl(2)". Keep it readable.</string>
+    <string name="content26">Override operators like +, -, []: "operator fun Vector.plus(other: Vector) = Vector(x + other.x, y + other.y)". Then "v1 + v2" works naturally.</string>
+    <string name="content27">Add a function to an existing class without inheritance: "fun String.reverse(): String = this.reversed()". Call as "abc".reverse()". Powerful for utility code.</string>
+    <string name="content28">Sealed interfaces allow multiple inheritance while keeping all subtypes known: "sealed interface Animal; class Dog : Animal; class Cat : Animal". More flexible than sealed classes.</string>
+    <string name="content29">Wrap a single value with zero runtime overhead: "@JvmInline value class UserId(val id: Long)". Type safety without allocation: "UserId(42)" is just a Long at runtime.</string>
+    <string name="content30"><![CDATA[Return a sealed class instead of throwing: \"sealed class Result<out T> { data class Success<T>(val data: T): Result<T>(); data class Failure(val error: String): Result<Nothing>() }\". Use \"when(result) { is Success -> …; is Failure -> … }\". Forces explicit handling.]]></string>
+    <string name="content17"><![CDATA[Give a shorter or clearer name to an existing type: \"typealias UserMap = Map<Int, User>\". Then \"val users: UserMap = mapOf()\". Improves readability without creating a new type.]]></string>
+    <string name="content20"><![CDATA[Forward calls to another object: \"class MyList(list: MutableList<Int>) : MutableList<Int> by list\". Override only what you need. Composition without writing all pass‑through methods.]]></string>
+    <string name="content21"><![CDATA[out T for producers (read‑only): \"class Box<out T>(val value: T)\". in T for consumers (write‑only): \"class Box<in T> { fun put(t: T) }\". Makes subtyping safer.]]></string>
+    <string name="content23"><![CDATA[Channel for hot communication: \"val channel = Channel<Int>(); launch { send(1) }; launch { receive() }\". Flow for cold reactive streams: \"flow { emit(1); emit(2) }.collect { println(it) }\".]]></string>
+</resources>
